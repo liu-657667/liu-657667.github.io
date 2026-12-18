@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="640" viewBox="0 0 940 640" fill="none">
+<defs>
+ <linearGradient id="far" x1="0" x2="0" y1="145" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#4e534e" stop-opacity=".58"/><stop offset="1" stop-color="#7e8279" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mid" x1="0" x2="0" y1="240" y2="565" gradientUnits="userSpaceOnUse"><stop stop-color="#383d36" stop-opacity=".79"/><stop offset="1" stop-color="#41463e" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="near" x1="0" x2="0" y1="342" y2="544" gradientUnits="userSpaceOnUse"><stop stop-color="#202721" stop-opacity=".94"/><stop offset=".88" stop-color="#55594f" stop-opacity=".09"/><stop offset="1" stop-color="#55594f" stop-opacity="0"/></linearGradient>
+ <filter id="wash" x="-10%" y="-15%" width="120%" height="135%"><feTurbulence type="fractalNoise" baseFrequency=".018 .037" numOctaves="4" seed="24" result="paper"/><feDisplacementMap in="SourceGraphic" in2="paper" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="bleed"><feGaussianBlur stdDeviation="2.1"/></filter>
+</defs>
+<g filter="url(#wash)">
+ <path fill="url(#far)" d="M8 463c47-25 71-88 106-102 19-9 49-18 73-45 39-43 55-54 77-62 37-13 55-34 86-67 37-38 58-45 80-25 19 19 26 47 49 48 18-1 39-37 57-44 24-8 50 52 86 62 51 15 72 32 94 67 25 38 45 50 81 63 31 13 41 32 69 51l65 43-8 27H19z"/>
+ <path fill="url(#mid)" d="M57 529c64-29 82-81 128-96 29-10 59-8 79-29 34-39 47-79 86-75 16 2 41-25 57-30 14-4 19 14 38 4 16-9 39-50 63-53 16-2 27 14 39 16 20 4 21-24 39-15 14 6 20 28 39 34 32 8 57 38 76 52 32 26 63 17 94 39 45 33 77 55 116 72l16 75z"/>
+ <path fill="url(#near)" d="M477 544c34-23 59-27 95-53 45-31 75-46 96-76 20-27 46-53 64-54 16-1 23 13 30 14 13 3 23-37 36-37 12-1 25 25 36 33 19 15 38 17 53 35 15 20 34 33 53 45v104z"/>
+ <path fill="#3d4238" opacity=".25" d="M6 577c34-12 62-27 83-43 18-12 34-6 52-13 19-7 32-18 45-18 19 0 38 13 54 20 16 8 38 11 64 21l-75 41z"/>
+ <path d="M420 175c-15 44-38 67-62 91m174-90c-22 37-42 44-58 66m36 17c-24 31-46 47-63 88m135-89c-11 30-28 40-45 69m263 26c-13 32-40 50-50 70m-30-53c-10 19-22 30-49 46" stroke="#272f26" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g opacity=".32" filter="url(#bleed)" stroke="#6c7468" stroke-width="2"><path d="M274 484q177-8 326 0m-237 15q157-9 292-1m-439 56q139-12 263-4m72 20q132-7 278-4m-470 18q102-7 264-3"/></g>
+<g stroke="#31382f" stroke-linecap="round"><path opacity=".75" d="M274 525q11 7 30 0-11 13-25 3m21-5 11-9" stroke-width="1.6"/><path opacity=".35" d="M249 537q26-2 48 0m-29 5q23-2 45-1m17 8q24-2 61-1"/></g>
+</svg>
