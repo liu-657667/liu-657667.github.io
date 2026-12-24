@@ -1,45 +1,239 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>尺素 · Silkletter GitHub 开发助手</title>
-<meta name="description" content="Silkletter · 尺素：DeepSeek Harness 只读 GitHub 开发助手，PR 收件箱、仓库状态、分页与缓存搜索。">
-<meta name="theme-color" content="#f8f5ed"><link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="bar frame">
-  <a class="brand" href="../#dsh-github-pr-report"><span aria-hidden="true">素</span> 刘立祺 / 项目</a>
-  <nav aria-label="主导航"><a href="#preview">界面</a><a href="#install">安装</a><a href="https://github.com/liu-657667/dsh-github-pr-report">GitHub ↗</a></nav>
-</header>
-<main id="main" class="frame">
-  <section class="fold" aria-labelledby="title">
-    <div class="intro">
-      <p class="ledger">DEEPSEEK HARNESS <span></span> SILKLETTER</p>
-      <h1 id="title">尺素</h1>
-      <p class="lead">一纸尽览，<br>开发日常。</p>
-      <p class="copy">汇总跨仓库公开 PR，核验本地工作区、缓存上游及在线公开 Fork。以淡墨、留白和四页工作台组织开发日常，不把未知当成通过。</p>
-      <div class="actions"><a class="button" href="#preview">看新版界面 <span aria-hidden="true">↓</span></a><a class="quiet" href="#install">安装稳定版</a></div>
-    </div>
-    <div class="envelope" aria-hidden="true"><div class="letter"><i></i><b>一紙尺素</b><span>展信如晤</span></div></div>
-  </section>
-  <section id="preview" class="plate" aria-labelledby="preview-title">
-    <div class="label"><p class="ledger">01 / 展信</p><h2 id="preview-title">看见重要的变化。</h2></div>
-    <figure><a href="../assets/silkletter-v040-preview.png" aria-label="查看大尺寸的 v0.4.0 工作台预览"><img src="../assets/silkletter-v040-preview.png" alt="Silkletter v0.4.0 水墨工作台，实际渲染示例数据" width="2300" height="1520" loading="lazy"></a><figcaption>Silkletter · v0.4.0 实际渲染预览 · 示例数据 · 点击查看大图</figcaption></figure>
-    <dl class="notes">
-      <div><dt>未读</dt><dd>把刷新后新增的评审、CI 和结案变化集中在一起。</dd></div>
-      <div><dt>待处理</dt><dd>区分有冲突、等人开 CI 和测试确实失败。</dd></div>
-      <div><dt>待核实</dt><dd>遇到 API 限额时不清掉上次结果，也不误报通过。</dd></div>
-    </dl>
-  </section>
-  <section id="install" class="install" aria-labelledby="install-title">
-    <div class="label"><p class="ledger">02 / 启用</p><h2 id="install-title">在侧栏打开看板。</h2></div>
-    <div><p class="copy">下载稳定包，在 DeepSeek Harness 的「插件 → 已安装」添加本地 <code>.tgz</code> 并启用。打开「GitHub PR 看板」后，从本机 <code>gh</code> 识别账号或手动填写，再点刷新。</p>
-      <div class="actions"><a class="button" href="https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.4.0">v0.4.0 稳定版下载 <span aria-hidden="true">↗</span></a><a class="quiet" href="https://github.com/liu-657667/dsh-github-pr-report#readme">安装文档 ↗</a></div>
-      <p class="small">v0.4.0 已通过 macOS DSH 安装验收。保留未读与分项核验时间，新增只读仓库页、分页、缓存搜索。CI 诊断（v0.5）和开发周报（v0.6）仅为计划入口，不调用模型。底部古画取自南宋佚名<a href="https://www.metmuseum.org/art/collection/search/36007">《雪景待渡图》</a>公版细节。</p>
-    </div>
-  </section>
-</main>
-<footer class="bar frame"><a href="../#projects">← 返回个人主页</a><span>尺素 / SILKLETTER</span><a href="https://github.com/liu-657667/dsh-github-pr-report/blob/main/README.en.md" lang="en">English README ↗</a></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>尺素 · Silkletter | Liqi Liu</title>
+    <meta
+      name="description"
+      content="尺素是 DeepSeek Harness 的只读 GitHub 助手。用 PR 收件箱跟进评审，核验公开 Fork 与上游的差异，诊断 CI 失败并导出中英文开发周报。"
+    />
+    <meta name="theme-color" content="#f9f7f0" />
+    <link rel="canonical" href="https://liu-657667.github.io/dsh-github-pr-report/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="尺素 · Silkletter | Liqi Liu" />
+    <meta
+      property="og:description"
+      content="在 DeepSeek Harness 侧栏跟进公开 PR、核验 Fork、诊断 CI，并导出开发周报。"
+    />
+    <meta property="og:url" content="https://liu-657667.github.io/dsh-github-pr-report/" />
+    <meta property="og:image" content="https://liu-657667.github.io/assets/og-silkletter.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="尺素 Silkletter，一纸尽览开发日常。纸笺上印有水墨山影与朱印。"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/ink.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要内容</a>
+    <header class="masthead frame">
+      <a class="brand" href="../#dsh-github-pr-report" aria-label="返回 Liqi Liu 主页的尺素介绍">
+        <span class="stamp" aria-hidden="true">素</span>
+        Liqi Liu
+      </a>
+      <nav aria-label="项目导航">
+        <a href="#preview">功能</a>
+        <a href="#install">安装</a>
+        <a href="https://github.com/liu-657667/dsh-github-pr-report">
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+    <main class="frame" id="main" tabindex="-1">
+      <section class="fold" aria-labelledby="title">
+        <div>
+          <p class="meta" lang="en">Silkletter · DeepSeek Harness</p>
+          <h1 id="title">尺素</h1>
+          <p class="lead">一纸尽览开发日常。</p>
+          <p class="copy">
+            打开侧栏，看看哪些 PR 收到了新评审、哪些 Fork 落后于上游。点开失败的 CI 任务查看步骤，周末再把这周的工作整理成一份周报。
+          </p>
+          <div class="actions">
+            <a class="button" href="#install">
+              安装稳定版
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#preview">查看四个模块</a>
+          </div>
+        </div>
+        <div class="envelope" aria-hidden="true">
+          <div class="letter">
+            <b>一紙尺素</b>
+            <span>展信如晤</span>
+            <i class="stamp">素</i>
+          </div>
+        </div>
+      </section>
+
+      <section id="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">四个工作模块</h2>
+        <p class="note provenance">
+          2026-12-24 · Mac 版 DeepSeek Harness 真机验收截图。候选版与 v1.0.0 正式版的运行代码一致。
+          公开数据为历史快照，非实时状态。点图放大。
+        </p>
+        <div class="notes">
+          <figure>
+            <a class="plate" href="../assets/silkletter/inbox-1068.webp" aria-label="放大PR 收件箱截图">
+              <picture>
+                <source
+                  media="(min-width: 1168px), (min-width: 602px) and (max-width: 767px)"
+                  srcset="../assets/silkletter/inbox-560.webp, ../assets/silkletter/inbox-1068.webp 2x"
+                />
+                <source media="(min-width: 375px)" srcset="../assets/silkletter/inbox-670.webp" />
+                <img
+                  src="../assets/silkletter/inbox-560.webp"
+                  width="560"
+                  height="461"
+                  alt="收件箱列出两条待处理 PR 和四条待核实记录，可按评审、冲突和 CI 状态筛选。"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
+            <figcaption>
+              <h3>PR 收件箱</h3>
+              <p>按作者汇总跨仓库的公开 PR。按评审请求、合并冲突或 CI 失败筛选，核验不完整时保留上次的未读记录。</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="plate" href="../assets/silkletter/repos-1068.webp" aria-label="放大仓库核验截图">
+              <picture>
+                <source
+                  media="(min-width: 1168px), (min-width: 602px) and (max-width: 767px)"
+                  srcset="../assets/silkletter/repos-560.webp, ../assets/silkletter/repos-1068.webp 2x"
+                />
+                <source media="(min-width: 375px)" srcset="../assets/silkletter/repos-670.webp" />
+                <img
+                  src="../assets/silkletter/repos-560.webp"
+                  width="560"
+                  height="462"
+                  alt="仓库页分开显示未核实的本地工作区和公开 Fork 上次与上游比较的结果。"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
+            <figcaption>
+              <h3>仓库核验</h3>
+              <p>比较公开 Fork 与上游的默认分支，分开显示已确认落后和还未核实的仓库。也可只读检查已配置的本地工作区。</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="plate" href="../assets/silkletter/ci-1068.webp" aria-label="放大研墨 · CI 诊断截图">
+              <picture>
+                <source
+                  media="(min-width: 1168px), (min-width: 602px) and (max-width: 767px)"
+                  srcset="../assets/silkletter/ci-560.webp, ../assets/silkletter/ci-1068.webp 2x"
+                />
+                <source media="(min-width: 375px)" srcset="../assets/silkletter/ci-670.webp" />
+                <img
+                  src="../assets/silkletter/ci-560.webp"
+                  width="560"
+                  height="462"
+                  alt="OpenClaw PR #201756 的工作流、检查和提交状态分列显示，下方提供失败工作流的日志入口。"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
+            <figcaption>
+              <h3>研墨 · CI 诊断</h3>
+              <p>图中核验的是 OpenClaw 的 PR。可展开当前提交的失败任务，查看步骤，复制带时间的诊断摘要或 GitHub 日志链接。步骤名称只提供排查线索。</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="plate" href="../assets/silkletter/weekly-1068.webp" aria-label="放大长卷 · 开发周报截图">
+              <picture>
+                <source
+                  media="(min-width: 1168px), (min-width: 602px) and (max-width: 767px)"
+                  srcset="../assets/silkletter/weekly-560.webp, ../assets/silkletter/weekly-1068.webp 2x"
+                />
+                <source media="(min-width: 375px)" srcset="../assets/silkletter/weekly-670.webp" />
+                <img
+                  src="../assets/silkletter/weekly-560.webp"
+                  width="560"
+                  height="462"
+                  alt="截至 12 月 22 日的历史周报，对比两周内的默认分支提交、新建与合并 PR 及发布事件。"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
+            <figcaption>
+              <h3>长卷 · 开发周报</h3>
+              <p>图中周报截至 12 月 22 日。首次生成时默认统计上一个完整的 UTC 自然周，也可自选截止日对比两个连续的七天周期，离线回看并导出中英文 Markdown。</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="note">
+          尺素只在你发起查询时读取 GitHub 公开数据。它不访问私有仓库，不写入 GitHub，不重跑任务，也不调用模型。
+        </p>
+      </section>
+
+      <section id="install" aria-labelledby="install-title">
+        <div>
+          <h2 id="install-title">在桌面端安装</h2>
+          <p class="meta">稳定版 · 只读 · MIT</p>
+        </div>
+        <div>
+          <ol>
+            <li>从稳定版发布页下载 <code>.tgz</code> 安装包和 <code>SHA256SUMS</code>，放在同一目录。</li>
+            <li>在该目录运行 <code>shasum -a 256 -c SHA256SUMS</code>，确认安装包校验通过。</li>
+            <li>在 DeepSeek Harness 的「插件 → 已安装 → 添加插件」中选择本地安装包并启用。</li>
+            <li>打开侧栏的「GitHub PR 看板」，填写用户名或点击「从 gh 识别」，再点「刷新」。</li>
+          </ol>
+          <div class="actions">
+            <a class="button" href="https://github.com/liu-657667/dsh-github-pr-report/releases/latest">
+              下载稳定版
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/liu-657667/dsh-github-pr-report/blob/main/README.md">安装文档</a>
+            <a href="https://github.com/liu-657667/dsh-github-pr-report/issues">反馈问题</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="versions" id="versions" aria-labelledby="versions-title">
+        <div>
+          <h2 id="versions-title">更新日志</h2>
+          <a class="meta" href="https://github.com/liu-657667/dsh-github-pr-report/blob/main/CHANGELOG.md">完整变更记录</a>
+        </div>
+        <dl>
+          <div>
+            <dt>
+              <a href="https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v1.0.0">v1.0.0 正式版</a>
+              · <time datetime="2026-12-24">2026-12-24</time>
+            </dt>
+            <dd>新增 CI 诊断和开发周报。收件箱可按 CI 严重程度排序，仓库页可单独筛选落后或未核实的 Fork。四个模块均支持简体中文和英文。</dd>
+          </div>
+          <div>
+            <dt>
+              <a href="https://github.com/liu-657667/dsh-github-pr-report/releases/tag/v0.4.0">v0.4.0</a>
+              · <time datetime="2026-12-23">2026-12-23</time>
+            </dt>
+            <dd>
+              新增仓库只读核验、分页和缓存搜索。
+              <br />
+              <a href="https://github.com/liu-657667/dsh-github-pr-report/blob/003e3c0ac0e7ed47881c1641e184aff046960706/docs/silkletter-v040-preview.png">v0.4.0 历史界面</a>使用示例数据渲染。
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer class="footer frame">
+      <a href="../#dsh-github-pr-report">← 返回个人主页</a>
+      <a href="https://github.com/liu-657667">@liu-657667</a>
+      <a href="https://github.com/liu-657667/dsh-github-pr-report/blob/main/README.en.md" lang="en">
+        English README
+      </a>
+    </footer>
+  </body>
 </html>
